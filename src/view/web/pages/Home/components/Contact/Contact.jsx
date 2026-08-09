@@ -3,31 +3,9 @@ import { motion } from "motion/react"
 import Swal from "sweetalert2";
 import emailjs from '@emailjs/browser';
 import { contact } from "../../../../../../data/data.json";
+import { CHANGE_FIELD, RESET } from "../../../../../../actions/ContactFormActions";
+import { ContactFormReducer, initialFormData } from "../../../../../../reducers/ContactFormReducer";
 import "./style.css";
-
-const initialFormData = {
-    name: "",
-    subject: "",
-    email: "",
-    message: ""
-};
-
-const reducer = (state, action) => {
-    switch (action.type) {
-        case "changeField": {
-            return {
-                ...state,
-                [action.field]: action.value
-            }
-        }
-        case "reset": {
-            return initialFormData;
-        }
-        default: {
-            return state;
-        }
-    }
-}
 
 const Contact = () => {
     const publicKey = import.meta.env.VITE_EMAIL_PUBLIC_KEY;
@@ -35,7 +13,7 @@ const Contact = () => {
     const templateId = import.meta.env.VITE_EMAIL_TEMPLATE_ID;
 
     const [isSend, setIsSend] = useState(false);
-    const [formData, dispatch] = useReducer(reducer, initialFormData);
+    const [formData, dispatch] = useReducer(ContactFormReducer, initialFormData);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -58,7 +36,7 @@ const Contact = () => {
                     text: 'Your message has been sent !',
                     confirmButtonText: 'OK'
                 });
-                dispatch({ type: "reset" });
+                dispatch({ type: RESET });
                 setIsSend(false);
             }
         }
@@ -69,7 +47,7 @@ const Contact = () => {
                 text: `Failed to send the message !\nPlease check your connection.\nOr\n${error?.message}`,
                 confirmButtonText: 'OK'
             });
-            dispatch({ type: "reset" });
+            dispatch({ type: RESET });
             setIsSend(false);
         }
     }
@@ -91,7 +69,8 @@ const Contact = () => {
                 </p>
             </motion.div>
             <motion.form
-                className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-120" onSubmit={e => handleSubmit(e)}
+                className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-120"
+                onSubmit={e => handleSubmit(e)}
                 initial={{ x: 250, opacity: 0 }}
                 whileInView={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.6 }}
@@ -108,7 +87,7 @@ const Contact = () => {
                             className="form-input"
                             id="name"
                             name="name"
-                            onChange={e => dispatch({ type: "changeField", field: e.target.name, value: e.target.value })}
+                            onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
                             value={formData.name}
                             required
                         />
@@ -123,7 +102,7 @@ const Contact = () => {
                             className="form-input"
                             id="subject"
                             name="subject"
-                            onChange={e => dispatch({ type: "changeField", field: e.target.name, value: e.target.value })}
+                            onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
                             value={formData.subject}
                             required
                         />
@@ -139,7 +118,7 @@ const Contact = () => {
                         className="form-input"
                         id="email"
                         name="email"
-                        onChange={e => dispatch({ type: "changeField", field: e.target.name, value: e.target.value })}
+                        onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
                         value={formData.email}
                         required
                     />
@@ -153,7 +132,7 @@ const Contact = () => {
                         className="form-input"
                         id="message"
                         name="message"
-                        onChange={e => dispatch({ type: "changeField", field: e.target.name, value: e.target.value })}
+                        onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
                         value={formData.message}
                         required
                     />
