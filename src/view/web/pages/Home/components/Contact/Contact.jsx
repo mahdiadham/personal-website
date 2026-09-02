@@ -1,10 +1,14 @@
-import { useState, useReducer } from "react";
+import { useState, useReducer, Activity } from "react";
 import { motion } from "motion/react"
 import Swal from "sweetalert2";
 import emailjs from '@emailjs/browser';
-import { contact } from "../../../../../../data/data.json";
+
+import SocialMedia from "@/components/SocialMedia/SocialMedia";
+import { contact } from "@/data/data.json";
+
 import { CHANGE_FIELD, RESET } from "../../../../../../actions/ContactFormActions";
 import { ContactFormReducer, initialFormData } from "../../../../../../reducers/ContactFormReducer";
+
 import "./style.css";
 
 const Contact = () => {
@@ -67,6 +71,7 @@ const Contact = () => {
                 <p className="text-sm xs:text-base capitalize text-slate-600 font-ubuntuMedium max-md:text-center">
                     {contact?.description}
                 </p>
+                <SocialMedia />
             </motion.div>
             <motion.form
                 className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-120"
@@ -76,70 +81,87 @@ const Contact = () => {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true, amount: 0.3 }}
             >
-                <div className="flex max-sm:flex-col max-sm:*:w-full gap-4 justify-between items-center">
-                    <div>
-                        <label htmlFor="name" className="form-label">
-                            name
-                        </label>
-                        <input
-                            type="text"
-                            placeholder="your name"
-                            className="form-input"
-                            id="name"
-                            name="name"
-                            onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
-                            value={formData.name}
-                            required
-                        />
+                <div className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-120 border border-slate-700 rounded-3xl overflow-hidden backdrop-blur-2xl max-sm:bg-black/30">
+                    <div className="flex justify-between items-center border-b border-b-slate-700 bg-gray-900">
+                        <div className="flex justify-start items-center gap-x-3 pl-5">
+                            <div className="size-3 bg-amber-500 rounded-full flex justify-center items-center">
+                                <div className="bg-amber-500 rounded-full size-3 animate-ping" />
+                            </div>
+                            <span className="text-slate-500 capitalize font-ubuntuMedium text-sm">contact me</span>
+                        </div>
+                        <div className="flex justify-end items-center gap-x-3 *:size-3 *:rounded-full pr-5 py-4 *:cursor-pointer">
+                            <div className="bg-[#27C93F]"></div>
+                            <div className="bg-[#FFBD2E]"></div>
+                            <div className="bg-[#FF5F56]"></div>
+                        </div>
                     </div>
-                    <div>
-                        <label htmlFor="subject" className="form-label">
-                            subject
-                        </label>
-                        <input
-                            type="text"
-                            placeholder="your subject"
-                            className="form-input"
-                            id="subject"
-                            name="subject"
-                            onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
-                            value={formData.subject}
-                            required
-                        />
+                    <div className="px-5 pb-5 flex flex-col justify-between items-center gap-y-5 *:w-full">
+                        <div className="flex max-sm:flex-col max-sm:*:w-full gap-4 justify-between items-center">
+                            <div>
+                                <label htmlFor="name" className="form-label">
+                                    name
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="your name"
+                                    className="form-input"
+                                    id="name"
+                                    name="name"
+                                    onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
+                                    value={formData.name}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label htmlFor="subject" className="form-label">
+                                    subject
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="your subject"
+                                    className="form-input"
+                                    id="subject"
+                                    name="subject"
+                                    onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
+                                    value={formData.subject}
+                                    required
+                                />
+                            </div>
+                        </div>
+                        <div>
+                            <label htmlFor="email" className="form-label">
+                                email
+                            </label>
+                            <input
+                                type="email"
+                                placeholder="your email"
+                                className="form-input"
+                                id="email"
+                                name="email"
+                                onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
+                                value={formData.email}
+                                required
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="message" className="form-label">
+                                message
+                            </label>
+                            <textarea
+                                placeholder="your message"
+                                className="form-input"
+                                id="message"
+                                name="message"
+                                onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
+                                value={formData.message}
+                                required
+                            />
+                        </div>
                     </div>
-                </div>
-                <div>
-                    <label htmlFor="email" className="form-label">
-                        email
-                    </label>
-                    <input
-                        type="email"
-                        placeholder="your email"
-                        className="form-input"
-                        id="email"
-                        name="email"
-                        onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
-                        value={formData.email}
-                        required
-                    />
-                </div>
-                <div>
-                    <label htmlFor="message" className="form-label">
-                        message
-                    </label>
-                    <textarea
-                        placeholder="your message"
-                        className="form-input"
-                        id="message"
-                        name="message"
-                        onChange={e => dispatch({ type: CHANGE_FIELD, field: e.target.name, payload: e.target.value })}
-                        value={formData.message}
-                        required
-                    />
                 </div>
                 <button
                     type="submit"
-                    className="flex justify-center items-center gap-2 text-white bg-teal-700 rounded-lg capitalize py-3 font-ubuntuBold border-1 border-teal-700 transition-all duration-300 cursor-pointer hover:bg-transparent hover:text-teal-700 hover:*:border-teal-700 hover:*:border-b-transparent"
+                    className="flex justify-center items-center gap-2 text-white bg-teal-700 rounded-lg capitalize py-3 font-ubuntuBold border border-teal-700 transition-all duration-300 cursor-pointer hover:bg-transparent hover:text-teal-700 hover:*:border-teal-700 hover:*:border-b-transparent"
                 >
                     {isSend ?
                         <>

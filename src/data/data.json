@@ -19,9 +19,9 @@
         }
     ],
     "introText": {
-        "firstText": "hey, i'm mahdi adham",
-        "secondText": "i'm a mern stack developer",
-        "thirdText": "building scalable modern websites for the future"
+        "firstText": "$ hey, i'm mahdi adham",
+        "secondText": "$ i'm a mern stack developer",
+        "thirdText": "$ building scalable modern websites for the future"
     },
     "aboutMe": {
         "title": "about me",

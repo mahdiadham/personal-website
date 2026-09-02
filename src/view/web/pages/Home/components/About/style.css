@@ -10,4 +10,11 @@
     .skills span:last-child {
         @apply text-emerald-900 capitalize text-lg;
     }
+    .tilt-wrapper {
+        perspective: 1000px;
+    }
+    .tilt-wrapper img {
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
 }

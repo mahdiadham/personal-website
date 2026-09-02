@@ -1,15 +1,18 @@
 import { motion } from "motion/react";
 import { portfolios } from "../../../../../../data/data.json";
 import PortfolioCard from "./components/PortfolioCard/PortfolioCard";
+import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Scrollbar, A11y } from 'swiper/modules';
+import { Navigation, Pagination, Scrollbar, A11y, Autoplay } from 'swiper/modules';
 import "swiper/css";
 import 'swiper/css/pagination';
 import "swiper/css/bundle";
 
 const Portfolios = () => {
+    const swiperRef = useRef(null);
+
     return (
-        <div className="container pt-20 md:pt-40" id="portfolio">
+        <div className="container pt-20 md:pt-25" id="portfolio">
             <motion.h2
                 className="text-white text-5xl max-sm:text-4xl max-xs:text-3xl! font-ubuntuBold text-center capitalize"
                 initial={{ y: 300, opacity: 0 }}
@@ -29,7 +32,7 @@ const Portfolios = () => {
                 >
                     <Swiper
                         className="h-full pb-10! [&>.swiper-wrapper]:flex! [&>.swiper-wrapper]:items-center! [&>.swiper-wrapper]:justify-start! w-full [&>.swiper-pagination]:bottom-0!"
-                        modules={[ Navigation, Pagination, Scrollbar, A11y]}
+                        modules={[ Navigation, Pagination, Scrollbar, A11y, Autoplay]}
                         pagination={{
                             clickable: true,
                             renderBullet: function (index, className) {
@@ -39,6 +42,15 @@ const Portfolios = () => {
                         slidesPerView={5}
                         centeredSlides={true}
                         spaceBetween={150}
+                        dir="rtl"
+                        onSwiper={swiper => {
+                            swiperRef.current = swiper;
+                        }}
+                        autoplay={{
+                            delay: 2000,
+                            disableOnInteraction: false,
+                        }}
+                        loop
                         initialSlide={Math.floor(portfolios?.projects?.length / 2)}
                         breakpoints={{
                             320: {
@@ -83,22 +95,19 @@ const Portfolios = () => {
                             },
                             1400: {
                                 slidesPerView: 4.25,
-                                spaceBetween: 150
                             },
                             1550: {
                                 slidesPerView: 4.8,
-                                spaceBetween: 150
-                            },
-                            1700: {
-                                slidesPerView: 5,
-                                spaceBetween: 150
-                            },
+                            }
                         }}
                     >
                         {portfolios?.projects?.map(portfolio =>
                             <SwiperSlide
                                 key={portfolio?.name}
-                                className="[&.swiper-slide-active>div]:scale-100 [&.swiper-slide-active>div]:opacity-100 pt-2"
+                                dir="ltr"
+                                onMouseEnter={() => swiperRef.current?.autoplay.stop()}
+                                onMouseLeave={() => swiperRef.current?.autoplay.start()}
+                                className="[&.swiper-slide-active>div]:scale-100 [&.swiper-slide-active>div]:opacity-100 pt-2 group pointer-events-none [&.swiper-slide-active]:pointer-events-auto"
                             >
                                 <div className="flex flex-col justify-start items-center gap-y-2 transition-all duration-500 ease-in-out scale-90 opacity-50">
                                     <PortfolioCard key={portfolio.name} data={portfolio} />

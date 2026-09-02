@@ -11,7 +11,7 @@
     }
 
     .form-input {
-        @apply bg-slate-900 border-1 border-slate-600 rounded-md p-3 focus:outline-none mt-2 w-full text-white placeholder:text-slate-500 placeholder:capitalize focus:border-teal-700 transition-all duration-300 block;
+        @apply bg-slate-950 border border-slate-600 rounded-md p-3 focus:outline-none mt-2 w-full text-teal-400 placeholder:text-slate-500 placeholder:capitalize focus:border-teal-700 transition-all duration-300 block;
     }
 
     textarea.form-input {

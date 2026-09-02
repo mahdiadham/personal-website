@@ -26,11 +26,12 @@
   --breakpoint-xxs: 320px;
   --breakpoint-xs: 480px;
 
-  --radius-custom: 68% 32% 25% 75% / 59% 47% 53% 41%;
+  --radius-custom: 45% 55% 62% 38% / 43% 36% 64% 57%;
   
   --shadow-neon-sm: 0 0 10px #059669;
   --shadow-neon: 0 0 1rem #059669, 0 0 2rem #059669;
   --shadow-custom-neon: 0 0 1.5rem #059669;
+  --shadow-custom-neon-purple: 0 0 1.5rem rgba(255, 0, 182, 0.30);
   
   --shadow-red-neon-sm: 0 0 10px oklch(63.7% 0.237 25.331);
 }
