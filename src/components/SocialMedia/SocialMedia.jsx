@@ -13,7 +13,7 @@ const SocialMedia = () => {
 
     return (
         <Activity mode={copyright?.socialMedia?.length ? "visible" : "hidden"}>
-            <div className="flex justify-center items-center gap-6">
+            <div className="flex justify-center items-center gap-6 max-md:w-full">
                 {copyright?.socialMedia?.map(media => {
                     const IconComponent = iconsMap[media.icon];
                     return (

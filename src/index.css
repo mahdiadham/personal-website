@@ -18,11 +18,19 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "FiraCodeNerdFontMedium";
+  src: url("../public/assets/fonts/FiraCodeNerdFont/FiraCodeNerdFont-Medium.ttf") format("truetype");
+  font-display: swap;
+}
+
 @theme {
   --font-ubuntuRegular: UbuntuRegular;
   --font-ubuntuMedium: UbuntuMedium;
   --font-ubuntuBold: UbuntuBold;
-  
+
+  --font-firaCodeNerdFontMedium: FiraCodeNerdFontMedium;
+
   --breakpoint-xxs: 320px;
   --breakpoint-xs: 480px;
 

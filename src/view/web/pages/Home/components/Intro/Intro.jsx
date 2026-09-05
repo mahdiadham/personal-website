@@ -45,7 +45,7 @@ const Intro = () => {
                         </div>
                     </div>
                     <div className="px-5 py-3 bg-black">
-                        <TypeAnimation className="font-ubuntuMedium text-teal-500 text-3xl lg:text-4xl capitalize custom-title-leading w-70 xs:w-80 lg:w-120 h-35 xs:h-25 lg:h-60 leading-10 lg:leading-13"
+                        <TypeAnimation className="font-firaCodeNerdFontMedium text-teal-500 text-2xl lg:text-3xl capitalize custom-title-leading w-70 xs:w-80 lg:w-120 h-60 leading-11 lg:leading-13"
                             sequence={[
                                 600,
                                 introText?.firstText,
@@ -55,7 +55,7 @@ const Intro = () => {
                                 introText?.thirdText,
                                 1000
                             ]}
-                            wrapper="h2"
+                            wrapper="h3"
                             speed={30}
                             repeat={Infinity}
                         />
@@ -77,7 +77,7 @@ const Intro = () => {
             </motion.div>
             <motion.div
                 className="w-1/3 max-md:w-2/5 max-sm:w-2/3 max-xs:w-3/4!"
-                initial={{y: 300, opacity: 0}}
+                initial={{y: 100, opacity: 0}}
                 whileInView={{y: 0, opacity: 1}}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{duration: 0.6}}
