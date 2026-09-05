@@ -12,7 +12,7 @@ const Portfolios = () => {
     const swiperRef = useRef(null);
 
     return (
-        <div className="container pt-20 md:pt-25" id="portfolio">
+        <div className="container pt-5 md:pt-15" id="portfolio">
             <motion.h2
                 className="text-white text-5xl max-sm:text-4xl max-xs:text-3xl! font-ubuntuBold text-center capitalize"
                 initial={{ y: 300, opacity: 0 }}
@@ -107,7 +107,7 @@ const Portfolios = () => {
                                 dir="ltr"
                                 onMouseEnter={() => swiperRef.current?.autoplay.stop()}
                                 onMouseLeave={() => swiperRef.current?.autoplay.start()}
-                                className="[&.swiper-slide-active>div]:scale-100 [&.swiper-slide-active>div]:opacity-100 pt-2 group pointer-events-none [&.swiper-slide-active]:pointer-events-auto"
+                                className="[&.swiper-slide-active>div]:scale-100 [&.swiper-slide-active>div]:opacity-100 pt-2 group"
                             >
                                 <div className="flex flex-col justify-start items-center gap-y-2 transition-all duration-500 ease-in-out scale-90 opacity-50">
                                     <PortfolioCard key={portfolio.name} data={portfolio} />

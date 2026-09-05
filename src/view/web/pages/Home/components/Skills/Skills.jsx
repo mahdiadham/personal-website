@@ -25,7 +25,7 @@ const Skills = () => {
             </motion.div>
             {technologies?.list?.length ?
                 <motion.div
-                    className="flex justify-start items-start gap-10 mt-10 w-full"
+                    className="flex justify-start items-start gap-10 mt-10 w-full select-none"
                     initial={{ y: 300, opacity: 0 }}
                     whileInView={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.6 }}
@@ -34,14 +34,14 @@ const Skills = () => {
                     <Swiper
                         className="h-30 pb-40! [&>.swiper-wrapper]:flex! [&>.swiper-wrapper]:items-center! [&>.swiper-wrapper]:justify-start! [&>.swiper-pagination]:bottom-0!"
                         modules={[EffectCoverflow, Navigation, Pagination, Scrollbar, A11y, Autoplay]}
-                        pagination={{
-                            clickable: true,
-                            dynamicBullets: true,
-                            dynamicMainBullets: 3,
-                            renderBullet: function (index, className) {
-                                return '<span class="' + className + ' bg-emerald-500! size-2! rounded-full!"></span>';
-                            },
-                        }}
+                        // pagination={{
+                        //     clickable: true,
+                        //     dynamicBullets: true,
+                        //     dynamicMainBullets: 3,
+                        //     renderBullet: function (index, className) {
+                        //         return '<span class="' + className + ' bg-emerald-500! size-2! rounded-full!"></span>';
+                        //     },
+                        // }}
                         autoplay={{
                             delay: 1000,
                             disableOnInteraction: false,
