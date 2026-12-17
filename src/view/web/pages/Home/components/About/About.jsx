@@ -42,10 +42,7 @@ const About = () => {
     };
 
     return (
-        <div
-            className="lg:container max-md:container pt-10 flex max-md:flex-col justify-between items-center gap-y-20"
-            id="about"
-        >
+        <div className="lg:container max-md:container pt-30! xxs:pt-40 flex max-md:flex-col justify-between items-center gap-y-20" id="about">
             <div className="basis-1/2 max-lg:basis-2/3">
                 <motion.h2
                     className="capitalize text-4xl text-white font-ubuntuBold mb-5"

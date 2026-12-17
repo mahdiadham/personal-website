@@ -12,7 +12,7 @@ const Portfolios = () => {
     const swiperRef = useRef(null);
 
     return (
-        <div className="container pt-5 md:pt-15" id="portfolio">
+        <div className="container pt-30 md:pt-40" id="portfolio">
             <motion.h2
                 className="text-white text-5xl max-sm:text-4xl max-xs:text-3xl! font-ubuntuBold text-center capitalize"
                 initial={{ y: 300, opacity: 0 }}

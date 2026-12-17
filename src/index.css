@@ -19,8 +19,14 @@
 }
 
 @font-face {
-  font-family: "FiraCodeNerdFontMedium";
-  src: url("../public/assets/fonts/FiraCodeNerdFont/FiraCodeNerdFont-Medium.ttf") format("truetype");
+  font-family: "LiberationMonoRegular";
+  src: url("../public/assets/fonts/liberationMono/LiberationMono-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LiberationMonoBold";
+  src: url("../public/assets/fonts/liberationMono/LiberationMono-Bold.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -29,18 +35,19 @@
   --font-ubuntuMedium: UbuntuMedium;
   --font-ubuntuBold: UbuntuBold;
 
-  --font-firaCodeNerdFontMedium: FiraCodeNerdFontMedium;
+  --font-liberationMonoRegular: LiberationMonoRegular;
+  --font-liberationMonoBold: LiberationMonoBold;
 
   --breakpoint-xxs: 320px;
   --breakpoint-xs: 480px;
 
   --radius-custom: 45% 55% 62% 38% / 43% 36% 64% 57%;
-  
+
   --shadow-neon-sm: 0 0 10px #059669;
   --shadow-neon: 0 0 1rem #059669, 0 0 2rem #059669;
   --shadow-custom-neon: 0 0 1.5rem #059669;
   --shadow-custom-neon-purple: 0 0 1.5rem rgba(255, 0, 182, 0.30);
-  
+
   --shadow-red-neon-sm: 0 0 10px oklch(63.7% 0.237 25.331);
 }
 
@@ -100,15 +107,29 @@
       height: 3rem;
     }
   }
-  
+
   @media (min-width: 480px) {
     .xxs\:size-15 {
       width: 3.75rem;
       height: 3.75rem;
     }
+
     .xs\:size-18 {
       width: 4.5rem;
       height: 4.5rem;
+    }
+  }
+
+  .terminal-cursor::after {
+    content: "|";
+    margin-left: 2px;
+    color: #3ed68c;
+    animation: terminal-blink 1s steps(1) infinite;
+  }
+
+  @keyframes terminal-blink {
+    50% {
+      opacity: 0;
     }
   }
 }

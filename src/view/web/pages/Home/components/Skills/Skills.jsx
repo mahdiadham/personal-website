@@ -9,7 +9,7 @@ import "swiper/css/bundle";
 
 const Skills = () => {
     return (
-        <div className="container flex flex-col justify-start items-center pt-20 md:pt-40" id="skills">
+        <div className="container flex flex-col justify-start items-center pt-30 md:pt-40" id="skills">
             <motion.div
                 initial={{ x: 250, opacity: 0 }}
                 whileInView={{ x: 0, opacity: 1 }}

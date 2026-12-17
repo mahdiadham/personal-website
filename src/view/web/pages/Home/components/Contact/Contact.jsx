@@ -57,7 +57,7 @@ const Contact = () => {
     }
 
     return (
-        <div className="pt-20 md:pt-40 container flex max-md:flex-col justify-between items-center md:items-start gap-y-10" id="contact">
+        <div className="pt-30 md:pt-40 container flex max-md:flex-col justify-around items-center md:items-start gap-y-10" id="contact">
             <motion.div
                 className="flex flex-col justify-start items-start gap-y-6 w-full sm:w-100"
                 initial={{ x: -250, opacity: 0 }}
@@ -74,32 +74,32 @@ const Contact = () => {
                 <SocialMedia />
             </motion.div>
             <motion.form
-                className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-120"
+                className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-130"
                 onSubmit={e => handleSubmit(e)}
                 initial={{ x: 250, opacity: 0 }}
                 whileInView={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true, amount: 0.3 }}
             >
-                <div className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-120 border border-slate-700 rounded-3xl overflow-hidden backdrop-blur-2xl max-sm:bg-black/30">
-                    <div className="flex justify-between items-center border-b border-b-slate-700 bg-gray-900">
+                <div className="flex flex-col gap-y-4 justify-start items-start *:w-full w-full sm:w-130 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-2xl bg-[#050d15]">
+                    <div className="flex justify-between items-center border-b border-b-slate-800 bg-[#0b1623]">
                         <div className="flex justify-start items-center gap-x-3 pl-5">
                             <div className="size-3 bg-amber-500 rounded-full flex justify-center items-center">
                                 <div className="bg-amber-500 rounded-full size-3 animate-ping" />
                             </div>
                             <span className="text-slate-500 capitalize font-ubuntuMedium text-sm">contact me</span>
                         </div>
-                        <div className="flex justify-end items-center gap-x-3 *:size-3 *:rounded-full pr-5 py-4 *:cursor-pointer">
+                        <div className="flex justify-end items-center gap-x-2 *:size-2.5 *:rounded-full pr-5 py-4.5 *:cursor-pointer">
                             <div className="bg-[#27C93F]"></div>
                             <div className="bg-[#FFBD2E]"></div>
                             <div className="bg-[#FF5F56]"></div>
                         </div>
                     </div>
-                    <div className="px-5 pb-5 flex flex-col justify-between items-center gap-y-5 *:w-full">
+                    <div className="px-5 flex flex-col justify-between items-center gap-y-5 *:w-full">
                         <div className="flex max-sm:flex-col max-sm:*:w-full gap-4 justify-between items-center">
                             <div>
                                 <label htmlFor="name" className="form-label">
-                                    name
+                                    name :
                                 </label>
                                 <input
                                     type="text"
@@ -114,7 +114,7 @@ const Contact = () => {
                             </div>
                             <div>
                                 <label htmlFor="subject" className="form-label">
-                                    subject
+                                    subject :
                                 </label>
                                 <input
                                     type="text"
@@ -130,7 +130,7 @@ const Contact = () => {
                         </div>
                         <div>
                             <label htmlFor="email" className="form-label">
-                                email
+                                email :
                             </label>
                             <input
                                 type="email"
@@ -145,7 +145,7 @@ const Contact = () => {
                         </div>
                         <div>
                             <label htmlFor="message" className="form-label">
-                                message
+                                message :
                             </label>
                             <textarea
                                 placeholder="your message"
@@ -157,20 +157,29 @@ const Contact = () => {
                                 required
                             />
                         </div>
+                        <div className="flex justify-between items-center gap-3 pb-5">
+                            <button
+                                type="submit"
+                                className="flex-2/3 flex justify-center items-center gap-2 text-white bg-emerald-600 rounded-lg capitalize py-3 font-ubuntuBold border border-emerald-600 transition-all duration-200 cursor-pointer hover:bg-transparent hover:text-emerald-600 hover:*:border-emerald-600 hover:*:border-b-transparent"
+                            >
+                                {isSend ?
+                                    <>
+                                        sending
+                                        <div className="animate-spin size-5 border-2 border-white border-b-transparent rounded-full" />
+                                    </>
+                                    : "send message"
+                                }
+                            </button>
+                            <button
+                                type="reset"
+                                onClick={() => dispatch({ type: RESET })}
+                                className="flex-1/3 flex justify-center items-center gap-2 text-white bg-orange-400 rounded-lg capitalize py-3 font-ubuntuBold border border-orange-400 transition-all duration-200 cursor-pointer hover:bg-transparent hover:text-orange-400 hover:*:border-orange-400 hover:*:border-b-transparent"
+                            >
+                                reset
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <button
-                    type="submit"
-                    className="flex justify-center items-center gap-2 text-white bg-teal-700 rounded-lg capitalize py-3 font-ubuntuBold border border-teal-700 transition-all duration-300 cursor-pointer hover:bg-transparent hover:text-teal-700 hover:*:border-teal-700 hover:*:border-b-transparent"
-                >
-                    {isSend ?
-                        <>
-                            sending
-                            <div className="animate-spin size-5 border-2 border-white border-b-transparent rounded-full" />
-                        </>
-                        : "send message"
-                    }
-                </button>
             </motion.form>
         </div>
     );

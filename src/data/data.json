@@ -18,15 +18,20 @@
             "path": "#portfolio"
         }
     ],
-    "introText": {
-        "firstText": "$ hey, i'm mahdi adham",
-        "secondText": "$ i'm a mern stack developer",
-        "thirdText": "$ building scalable modern websites for the future"
+    "heroText": {
+        "topTitle": "intro",
+        "title": "i'm mahdi adham. a MERN stack developer",
+        "subTitle": "building scalable modern websites for the future."
+    },
+    "terminalText": {
+        "firstText": "hey, i'm mahdi adham",
+        "secondText": "i'm a mern stack developer",
+        "thirdText": "building scalable modern websites for the future"
     },
     "aboutMe": {
         "title": "about me",
-        "description": "MERN-Stack Developer specializing in designing and developing scalable, optimized, and high-performance web applications using React, Next.js, Node.js, Express, and MongoDB. Proficient in Client-Side and Server-Side architecture, with a strong ability to deliver robust, maintainable, and production-ready solutions focused on performance and UX. Committed to Clean Code principles and modern software development standards, with experience working collaboratively in dynamic teams and tackling challenging projects.",
-        "projects": 115,
+        "description": "Full-Stack Developer specializing in the MERN stack, working in this field since 2019. My professional Front-End experience with React and Next.js, combined with strong command of Node.js, Express, and MongoDB, enables me to build complete web applications from user interface to database. I pay close attention to modular architecture, well-structured APIs, and sound data modeling. High performance, scalability, and a seamless user experience are my core priorities in product development. Guided by Clean Code principles, I deliver readable, maintainable code that teams can easily extend.",
+        "projects": 125,
         "yearsOfExperience": 5
     },
     "technologies": {
@@ -146,7 +151,12 @@
             {
                 "name": "business solutions",
                 "shortDescription": "virtual reality business solutions",
-                "technologies": ["HTML", "CSS", "TailwindCSS", "JavaScript"],
+                "technologies": [
+                    "HTML",
+                    "CSS",
+                    "TailwindCSS",
+                    "JavaScript"
+                ],
                 "image": "/assets/images/portfolios/business-solutions.webp",
                 "link": "/business-solutions",
                 "github": "https://github.com/mahdiadham/business-solutions",
@@ -155,7 +165,15 @@
             {
                 "name": "listee",
                 "shortDescription": "explore our verified listings",
-                "technologies": ["HTML", "CSS", "TailwindCSS", "JavaScript", "JQuery", "SwiperJS", "AOS"],
+                "technologies": [
+                    "HTML",
+                    "CSS",
+                    "TailwindCSS",
+                    "JavaScript",
+                    "JQuery",
+                    "SwiperJS",
+                    "AOS"
+                ],
                 "image": "/assets/images/portfolios/listee.webp",
                 "link": "/listee",
                 "github": "https://github.com/mahdiadham/listee",
@@ -164,7 +182,13 @@
             {
                 "name": "go corona",
                 "shortDescription": "take care of yours family’s health",
-                "technologies": ["HTML", "CSS", "TailwindCSS", "JavaScript", "JQuery"],
+                "technologies": [
+                    "HTML",
+                    "CSS",
+                    "TailwindCSS",
+                    "JavaScript",
+                    "JQuery"
+                ],
                 "image": "/assets/images/portfolios/go-corona.webp",
                 "link": "/go-corona",
                 "github": "https://github.com/mahdiadham/go-corona",
@@ -173,7 +197,13 @@
             {
                 "name": "instagram downloader bot",
                 "shortDescription": "an instagram downloader bot with personal developed API",
-                "technologies": ["NodeJS", "ExpressJS", "TypeScript", "Telegraf", "MySQL"],
+                "technologies": [
+                    "NodeJS",
+                    "ExpressJS",
+                    "TypeScript",
+                    "Telegraf",
+                    "MySQL"
+                ],
                 "image": "/assets/images/portfolios/insta-downloader.webp",
                 "link": "",
                 "github": "https://github.com/mahdiadham/instagram-downloader-bot",
@@ -182,7 +212,11 @@
             {
                 "name": "admin panel",
                 "shortDescription": "a new & modern dashboard",
-                "technologies": ["React", "TailwindCSS", "Apex Charts"],
+                "technologies": [
+                    "React",
+                    "TailwindCSS",
+                    "Apex Charts"
+                ],
                 "image": "/assets/images/portfolios/dashboard.webp",
                 "link": "/admin-panel",
                 "github": "https://github.com/mahdiadham/admin-dashboard",
@@ -191,7 +225,12 @@
             {
                 "name": "telegram translator bot",
                 "shortDescription": "a multilingual telegram translator bot",
-                "technologies": ["NodeJS", "TypeScript", "Node Telegram Bot API", "MySQL"],
+                "technologies": [
+                    "NodeJS",
+                    "TypeScript",
+                    "Node Telegram Bot API",
+                    "MySQL"
+                ],
                 "image": "/assets/images/portfolios/translator.webp",
                 "link": "",
                 "github": "https://github.com/mahdiadham/translator-bot",
@@ -200,7 +239,12 @@
             {
                 "name": "banks name detector",
                 "shortDescription": "a fake gateway that detects your iranian bank name",
-                "technologies": ["React", "TailwindCSS", "Zod", "React Hot Toast"],
+                "technologies": [
+                    "React",
+                    "TailwindCSS",
+                    "Zod",
+                    "React Hot Toast"
+                ],
                 "image": "/assets/images/portfolios/bank-name-detector.webp",
                 "link": "/bank-name-detector",
                 "github": "https://github.com/mahdiadham/bank-name-detector",
@@ -209,7 +253,11 @@
             {
                 "name": "weather app",
                 "shortDescription": "a simple weather app design",
-                "technologies": ["React", "CSS", "Weather API"],
+                "technologies": [
+                    "React",
+                    "CSS",
+                    "Weather API"
+                ],
                 "image": "/assets/images/portfolios/weather-app.webp",
                 "link": "/weather-app",
                 "github": "https://github.com/mahdiadham/weather-app",
@@ -218,7 +266,10 @@
             {
                 "name": "digital clock",
                 "shortDescription": "a modern digital clock design",
-                "technologies": ["React", "CSS"],
+                "technologies": [
+                    "React",
+                    "CSS"
+                ],
                 "image": "/assets/images/portfolios/digital-clock.webp",
                 "link": "/digital-clock",
                 "github": "https://github.com/mahdiadham/digital-clock",
